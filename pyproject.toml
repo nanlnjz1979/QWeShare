@@ -1,14 +1,14 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "QWeShare"
-version = "0.1.0"
+version = "0.1.1"
 description = "QWeShare：一个可分发的 Python 包示例"
 readme = "README.md"
 requires-python = ">=3.8"
-authors = [{ name = "Your Name" }]
+authors = [{ name = "piter.nathan" }]
 keywords = ["share", "qwe", "utility"]
 classifiers = [
     "Programming Language :: Python :: 3",

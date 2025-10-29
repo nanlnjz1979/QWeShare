@@ -29,6 +29,14 @@ def _get_json(path: str, params: Optional[Dict[str, Any]] = None) -> Any:
 
 # 与 AkShare 命名保持一致
 
+def _normalize_symbol(symbol: str) -> str:
+    s = (symbol or "").strip()
+    # 去掉大小写不敏感的交易所前缀：sh/SZ/sz/SH/bj/BJ
+    if len(s) >= 3 and s[:2].lower() in {"sz", "sh", "bj"}:
+        return s[2:]
+    return s
+
+
 def stock_zh_a_daily(symbol: str, start_date: Optional[str] = None, end_date: Optional[str] = None,
                       adjust: str = "") -> pd.DataFrame:
     """
@@ -37,7 +45,7 @@ def stock_zh_a_daily(symbol: str, start_date: Optional[str] = None, end_date: Op
     """
     columns=['date', 'open', 'high', 'low', 'close', 'volume', 'amount', 'outstanding_share', 'turnover']
     data = _get_json("api/stocks/data/daily", {
-        "symbol": symbol,
+        "symbol": _normalize_symbol(symbol),
         "start_date": start_date,
         "end_date": end_date,
         "adjust": adjust,

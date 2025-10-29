@@ -1,6 +1,16 @@
 import pandas as pd
 import time
-import qweshare.stock as ak
+try:
+    import qweshare.core.api as ak
+except ImportError:
+    try:
+        import qweshare as ak
+    except ImportError:
+        try:
+            import akshare as ak
+        except ImportError as e:
+            raise ImportError("无法导入 qweshare.core.api、qweshare 或 akshare，请安装其中之一") from e
+            
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
