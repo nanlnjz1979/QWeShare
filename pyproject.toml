@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "QWeShare"
+version = "0.1.0"
+description = "QWeShare：一个可分发的 Python 包示例"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "Your Name" }]
+keywords = ["share", "qwe", "utility"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries",
+    "Operating System :: OS Independent",
+]
+# 运行时依赖
+dependencies = [
+    "requests>=2.27",
+    "pandas>=2.0",
+]
+
+[project.urls]
+Homepage = "https://example.com/QWeShare"
+
+[project.scripts]
+qweshare = "qweshare.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
